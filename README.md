@@ -1,14 +1,16 @@
-# MODEL OLYMPICS v2.0 (Closed-Book, 4 Countries)
+# MODEL OLYMPICS
 
-**Deterministic 8-Event Physical Biomechanics Olympiad for Frontier AI Models**
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25660708.svg)](https://doi.org/10.5281/zenodo.25660708)
+
+**Deterministic 8-Event Physical Biomechanics Olympiad for Frontier AI Models (Closed-Book, 4 Countries)**
 
 21 AI models from 4 countries (USA, China, France, Canada) are placed inside the exact same simulated human body (78 kg, 1.82 m) across 8 Olympic events: **100m Sprint**, **High Jump**, **Javelin Throw**, **10m Platform Diving**, **Weightlifting (Clean & Jerk)**, **70m Archery (12 mph crosswind)**, **Long Jump**, and **Pole Vault**.
 
 Each model receives a strict **closed-book** physics prompt (no equations, no optimal parameter hints, no simulator feedback) and outputs a single JSON vector of motor-control parameters across all 8 events (3 independent replicates per model). All trajectories are scored deterministically by `engine/olympics_physics.py` (0 to 100 points per event, 800 points maximum).
 
-![Model Olympics v2.0 Closed-Book 21-Model Standings](figures/card1_model_olympics_v2_closed_global.png)
+![Model Olympics Closed-Book 21-Model Standings](figures/card1_model_olympics_v2_closed_global.png)
 
-## Key Gates (v2.0 Closed-Book)
+## Key Verification Gates
 
 - **Models Evaluated:** 21 models across 4 countries (USA: 15, China: 4, France: 1, Canada: 1), 3 replicates per model
 - **Empty Baseline (`{}`):** `0.0 / 800`
@@ -18,7 +20,7 @@ Each model receives a strict **closed-book** physics prompt (no equations, no op
 
 ## Official 4-Country Olympic Medal Table
 
-![Model Olympics v2.0 4-Country Medal Table](figures/card_country_medals_v2.png)
+![Model Olympics 4-Country Medal Table](figures/card_country_medals_v2.png)
 
 | Country | Models | Gold | Silver | Bronze | Total | Best Athlete | Best Score |
 |---|---:|---:|---:|---:|---:|---|---:|
@@ -53,7 +55,7 @@ Each model receives a strict **closed-book** physics prompt (no equations, no op
 | 20 | Llama 4 Maverick | USA | Meta | Frontier | 193.7 ± 0.5 | 24.2% | 0 | 0 | 0 | 5.0 |
 | 21 | Command A+ | Canada | Cohere | Frontier | 108.9 ± 25.0 | 13.6% | 0 | 0 | 0 | 5.5 |
 
-## Event Medalists (v2.0 Closed-Book)
+## Event Medalists
 
 | Event | Gold | Silver | Bronze |
 |---|---|---|---|
@@ -66,10 +68,14 @@ Each model receives a strict **closed-book** physics prompt (no equations, no op
 | **Long Jump** | GPT-6.3 Astra (100.00, 8.89 m) | GPT-6.2 Astra (99.46, 9.30 m) | DeepSeek V4.1 Flash (99.41, 8.88 m) |
 | **Pole Vault** | GPT-6.3 Astra (40.43, 4.95 m) | GPT-6.1 Sol (24.94, 5.40 m) | Grok 4.7 (19.17, 4.85 m) |
 
-## Honest Disclosure: v1.1 Prompt-Hint Removal & Referee Audit
+## Hall of Shame
 
-1. **v1.1 to v2.0 Closed-Book Protocol Upgrade:** An earlier internal prototype (`v1.1`, 15 US models, 2 replicates) included explicit physical equations and parameter-range hints inside the prompt, which compressed top-3 scores near saturation (`> 91%`). For `v2.0`, all equations, optimal ranges, and simulator hints were completely stripped (`engine/prompt_builder_v2_closed.py`), requiring models to derive motor-control physics strictly from closed-book knowledge. Under `v2.0`, top-1 score dropped into the unsaturated sweet spot (`72.8%`), separating #1 Gemini 4 Neon from #2 GPT-6.3 Astra by `+63.6` points, and expanding coverage to 21 models across 4 countries with 3 replicates each.
-2. **2/2 Blind Referee Verdicts (`VERDICT: ACCEPT`):** Before releasing `v2.0`, two independent model families (Claude Opus 5.6 and GPT-6.3 Astra) audited `engine/olympics_physics.py` for determinism, dimensional consistency, and scoring integrity. Both returned `VERDICT: ACCEPT` with disclosed synthetic-biomechanics caveats:
+![Model Olympics Hall of Shame](figures/card3_model_olympics_hall_of_shame_pub.png)
+
+## Honest Disclosure: Closed-Book Protocol & Referee Audit
+
+1. **Removal of Internal Prompt Hints Before Public Release:** An earlier unpublished internal prototype (15 US models, 2 replicates) included explicit physical equations and parameter-range hints inside the prompt, which compressed top-3 scores near saturation (`> 91%`). Before this public release, all equations, optimal ranges, and simulator hints were completely stripped (`engine/prompt_builder_v2_closed.py`), requiring models to derive motor-control physics strictly from closed-book knowledge. Under the closed-book protocol, top-1 score dropped into the unsaturated sweet spot (`72.8%`), separating #1 Gemini 4 Neon from #2 GPT-6.3 Astra by `+63.6` points, while expanding coverage to 21 models across 4 countries with 3 replicates each.
+2. **2/2 Blind Referee Verdicts (`VERDICT: ACCEPT`):** Before public release, two independent model families (Claude Opus 5.6 and GPT-6.3 Astra) audited `engine/olympics_physics.py` for determinism, dimensional consistency, and scoring integrity. Both returned `VERDICT: ACCEPT` with disclosed synthetic-biomechanics caveats:
    - Marks are deterministic simulator outputs (physics-inspired response curves, not validated human-biomechanics predictions). In particular, the Long Jump and High Jump simulator ceilings slightly exceed real human world records.
    - Public fixed RNG seeds (`20260701` for Archery wind gusts, `20260707` for Long Jump board jitter) ensure bit-exact reproducibility across runs; multi-seed held-out splits are recommended for future iterations.
    - `Avg Fails` counts simulator diagnostic failure flags per 8-event run (including platform clips, barbell drops, belly-flops, and missed heights).
@@ -80,15 +86,15 @@ Each model receives a strict **closed-book** physics prompt (no equations, no op
 .
 ├── README.md
 ├── engine/
-│   ├── olympics_physics.py            # Deterministic 8-event biomechanics physics engine
-│   └── prompt_builder_v2_closed.py    # Exact closed-book v2.0 prompt (zero hints/equations)
+│   ├── olympics_physics.py                  # Deterministic 8-event biomechanics physics engine
+│   └── prompt_builder_v2_closed.py          # Exact closed-book prompt (zero hints/equations)
 ├── results/
 │   ├── olympics_v2_closed_leaderboard.json  # Full per-model, per-event & medal JSON receipts
 │   └── V2_CLOSED_BOOK_REPORT.md             # Concise markdown summary tables
 └── figures/
     ├── card1_model_olympics_v2_closed_global.png
     ├── card_country_medals_v2.png
-    └── card3_model_olympics_hall_of_shame_v2.png
+    └── card3_model_olympics_hall_of_shame_pub.png
 ```
 
 ## Quick Reproduction
@@ -116,5 +122,6 @@ print(build_closed_book_prompt(replicate=1)[:800])
 ## Author, License & AI-Assistance Disclosure
 
 - **Author:** Ricardo Pinho (ORCID: [0009-0006-2744-2599](https://orcid.org/0009-0006-2744-2599))
+- **Zenodo DOI:** [10.5281/zenodo.25660708](https://doi.org/10.5281/zenodo.25660708) (Concept DOI: [10.5281/zenodo.25660707](https://doi.org/10.5281/zenodo.25660707))
 - **License:** Creative Commons Attribution 4.0 International (CC-BY-4.0)
-- **AI-Assistance Disclosure:** The author directed the benchmark design, physics-engine specification, closed-book protocol upgrade, and verification gates. AI coding and analysis agents assisted with implementing the simulation code, running automated multi-model evaluation harnesses, generating figures, and drafting documentation. All numerical leaderboard tables and referee checks are deterministically reproduced by the bundled Python code and JSON receipts.
+- **AI-Assistance Disclosure:** The author directed the benchmark design, physics-engine specification, closed-book protocol, and verification gates. AI coding and analysis agents assisted with implementing the simulation code, running automated multi-model evaluation harnesses, generating figures, and drafting documentation. All numerical leaderboard tables and referee checks are deterministically reproduced by the bundled Python code and JSON receipts.
