@@ -2,6 +2,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25660708.svg)](https://doi.org/10.5281/zenodo.25660708)
 
+![Model Olympics Banner](assets/social_preview.png)
+
 **Deterministic 8-Event Physical Biomechanics Olympiad for Frontier AI Models (Closed-Book, 4 Countries)**
 
 21 AI models from 4 countries (USA, China, France, Canada) are placed inside the exact same simulated human body (78 kg, 1.82 m) across 8 Olympic events: **100m Sprint**, **High Jump**, **Javelin Throw**, **10m Platform Diving**, **Weightlifting (Clean & Jerk)**, **70m Archery (12 mph crosswind)**, **Long Jump**, and **Pole Vault**.
